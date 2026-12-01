@@ -33,8 +33,10 @@ import androidx.recyclerview.widget.RecyclerView;
 
 import com.example.tu_biblioteca_fa.MainActivity;
 import com.example.tu_biblioteca_fa.R;
+import com.example.tu_biblioteca_fa.data.datasource.ocr.MlKitOcrEngine;
 import com.example.tu_biblioteca_fa.di.ServiceLocator;
 import com.example.tu_biblioteca_fa.domain.model.ConceptMapData;
+import com.example.tu_biblioteca_fa.domain.model.DoubtfulWord;
 import com.example.tu_biblioteca_fa.domain.model.Highlight;
 import com.example.tu_biblioteca_fa.domain.model.Note;
 import com.example.tu_biblioteca_fa.domain.model.ScannedPage;
@@ -285,23 +287,35 @@ public class EditorFragment extends Fragment implements TextToSpeech.OnInitListe
             String wrong = pair[0];
             String suggestion = pair[1];
             if (text.contains(wrong)) {
-                layoutDoubtful.setVisibility(View.VISIBLE);
-                tvDoubtfulWord.setText(getString(R.string.editor_doubtful_format, wrong, suggestion));
-                btnQuickFix.setOnClickListener(v -> {
-                    String current = etEditableText.getText().toString();
-                    String corrected = current.replace(wrong, suggestion);
-                    if (currentPage != null) {
-                        currentPage.setEditedText(corrected);
-                    }
-                    renderHighlightedText(corrected);
-                    saveCurrentText();
-                    checkDoubtfulWords(corrected);
-                    Toast.makeText(getContext(), "Palabra corregida en un toque", Toast.LENGTH_SHORT).show();
-                });
+                bindDoubtfulWordFix(wrong, suggestion);
                 return;
             }
         }
+
+        // Detección dinámica sobre texto real extraído por ML Kit OCR
+        java.util.List<DoubtfulWord> dynamicDoubtful = MlKitOcrEngine.detectDoubtfulWordsInText(text);
+        if (!dynamicDoubtful.isEmpty()) {
+            DoubtfulWord first = dynamicDoubtful.get(0);
+            bindDoubtfulWordFix(first.getDetectedWord(), first.getSuggestion());
+            return;
+        }
         layoutDoubtful.setVisibility(View.GONE);
+    }
+
+    private void bindDoubtfulWordFix(String wrong, String suggestion) {
+        layoutDoubtful.setVisibility(View.VISIBLE);
+        tvDoubtfulWord.setText(getString(R.string.editor_doubtful_format, wrong, suggestion));
+        btnQuickFix.setOnClickListener(v -> {
+            String current = etEditableText.getText().toString();
+            String corrected = current.replace(wrong, suggestion);
+            if (currentPage != null) {
+                currentPage.setEditedText(corrected);
+            }
+            renderHighlightedText(corrected);
+            saveCurrentText();
+            checkDoubtfulWords(corrected);
+            Toast.makeText(getContext(), "Palabra corregida en un toque", Toast.LENGTH_SHORT).show();
+        });
     }
 
     private void setupListeners() {

@@ -5,7 +5,8 @@ import android.content.Context;
 import com.example.tu_biblioteca_fa.data.datasource.local.BackupLocalDataSource;
 import com.example.tu_biblioteca_fa.data.datasource.local.LibraryDatabaseHelper;
 import com.example.tu_biblioteca_fa.data.datasource.local.LibraryLocalDataSource;
-import com.example.tu_biblioteca_fa.data.datasource.ocr.SimulatedOcrEngine;
+import com.example.tu_biblioteca_fa.data.datasource.ocr.IOcrEngine;
+import com.example.tu_biblioteca_fa.data.datasource.ocr.MlKitOcrEngine;
 import com.example.tu_biblioteca_fa.data.datasource.remote.MockCloudBackupService;
 import com.example.tu_biblioteca_fa.data.repository.BackupRepositoryImpl;
 import com.example.tu_biblioteca_fa.data.repository.LibraryRepositoryImpl;
@@ -49,7 +50,7 @@ public class ServiceLocator {
         LibraryLocalDataSource libraryLocal = new LibraryLocalDataSource(dbHelper);
         BackupLocalDataSource backupLocal = new BackupLocalDataSource(appContext, dbHelper);
         MockCloudBackupService cloudService = new MockCloudBackupService();
-        SimulatedOcrEngine ocrEngine = new SimulatedOcrEngine();
+        IOcrEngine ocrEngine = new MlKitOcrEngine();
 
         this.libraryRepository = new LibraryRepositoryImpl(libraryLocal);
         this.backupRepository = new BackupRepositoryImpl(backupLocal, libraryLocal, cloudService);

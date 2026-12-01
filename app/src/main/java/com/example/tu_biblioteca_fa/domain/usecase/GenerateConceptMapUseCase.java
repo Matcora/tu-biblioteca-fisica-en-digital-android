@@ -3,19 +3,38 @@ package com.example.tu_biblioteca_fa.domain.usecase;
 import com.example.tu_biblioteca_fa.domain.model.ConceptMapData;
 import com.example.tu_biblioteca_fa.domain.model.ConceptNode;
 import com.example.tu_biblioteca_fa.domain.model.ConceptRelation;
+import com.example.tu_biblioteca_fa.domain.model.Highlight;
 import com.example.tu_biblioteca_fa.domain.model.ScannedPage;
 
 import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.HashMap;
+import java.util.HashSet;
 import java.util.List;
+import java.util.Locale;
+import java.util.Map;
+import java.util.Set;
 
 /**
  * Caso de uso para sintetizar visualmente el contenido en un mapa conceptual interactivo (Estrategia 3 Kano).
+ * Genera nodos temáticos para lecturas académicas y extrae conceptos clave dinámicamente
+ * de cualquier texto real escaneado mediante ML Kit OCR.
  */
 public class GenerateConceptMapUseCase {
 
+    private static final Set<String> STOPWORDS = new HashSet<>(Arrays.asList(
+            "para", "como", "esta", "este", "estos", "estas", "pero", "porque", "sobre",
+            "entre", "desde", "hasta", "donde", "cuando", "quien", "cual", "todo", "toda",
+            "todos", "todas", "tambien", "también", "solo", "sólo", "tiene", "tienen",
+            "puede", "pueden", "debe", "deben", "forma", "manera", "cada", "mas", "más",
+            "menos", "muy", "uno", "una", "unos", "unas", "del", "las", "los", "con", "sin",
+            "por", "que", "son", "ser", "fue", "han", "hay", "sus", "ese", "esa", "eso",
+            "the", "and", "for", "with", "that", "this", "from", "are", "was", "were"
+    ));
+
     public ConceptMapData execute(ScannedPage page) {
         String title = page != null && page.getChapterTitle() != null ? page.getChapterTitle() : "Mapa Conceptual";
-        String body = page != null && page.getEditedText() != null ? page.getEditedText().toLowerCase() : "";
+        String body = page != null && page.getEditedText() != null ? page.getEditedText().toLowerCase(Locale.ROOT) : "";
 
         List<ConceptNode> nodes = new ArrayList<>();
         List<ConceptRelation> relations = new ArrayList<>();
@@ -53,17 +72,59 @@ public class GenerateConceptMapUseCase {
             relations.add(new ConceptRelation("n2", "n4", "optimiza"));
             relations.add(new ConceptRelation("n3", "n4", "garantiza"));
         } else {
-            nodes.add(new ConceptNode("n1", "Concepto Central", "PRIMARY", 0.50f, 0.15f));
-            nodes.add(new ConceptNode("n2", "Fundamento Teórico", "SECONDARY", 0.25f, 0.46f));
-            nodes.add(new ConceptNode("n3", "Aplicación Práctica", "SECONDARY", 0.75f, 0.46f));
-            nodes.add(new ConceptNode("n4", "Conclusión / Respaldo", "INSIGHT", 0.50f, 0.78f));
+            List<String> extracted = extractTopKeywords(page);
+            String c1 = extracted.size() > 0 ? extracted.get(0) : "Concepto Central";
+            String c2 = extracted.size() > 1 ? extracted.get(1) : "Idea Principal";
+            String c3 = extracted.size() > 2 ? extracted.get(2) : "Aplicación Clave";
+            String c4 = extracted.size() > 3 ? extracted.get(3) : "Síntesis";
 
-            relations.add(new ConceptRelation("n1", "n2", "se basa en"));
-            relations.add(new ConceptRelation("n1", "n3", "se proyecta a"));
-            relations.add(new ConceptRelation("n2", "n4", "valida"));
-            relations.add(new ConceptRelation("n3", "n4", "confirma"));
+            nodes.add(new ConceptNode("n1", c1, "PRIMARY", 0.50f, 0.15f));
+            nodes.add(new ConceptNode("n2", c2, "SECONDARY", 0.25f, 0.46f));
+            nodes.add(new ConceptNode("n3", c3, "SECONDARY", 0.75f, 0.46f));
+            nodes.add(new ConceptNode("n4", c4, "INSIGHT", 0.50f, 0.78f));
+
+            relations.add(new ConceptRelation("n1", "n2", "se relaciona con"));
+            relations.add(new ConceptRelation("n1", "n3", "se apoya en"));
+            relations.add(new ConceptRelation("n2", "n4", "conduce a"));
+            relations.add(new ConceptRelation("n3", "n4", "refuerza"));
         }
 
         return new ConceptMapData(title, nodes, relations);
+    }
+
+    private List<String> extractTopKeywords(ScannedPage page) {
+        List<String> result = new ArrayList<>();
+        if (page == null) return result;
+
+        StringBuilder source = new StringBuilder();
+        if (page.getHighlights() != null) {
+            for (Highlight h : page.getHighlights()) {
+                if (h.getSelectedText() != null) {
+                    // Priorizar palabras presentes en subrayados
+                    source.append(' ').append(h.getSelectedText()).append(' ').append(h.getSelectedText());
+                }
+            }
+        }
+        if (page.getEditedText() != null) {
+            source.append(' ').append(page.getEditedText());
+        }
+
+        Map<String, Integer> freq = new HashMap<>();
+        String[] tokens = source.toString().split("[^\\p{L}]+");
+        for (String raw : tokens) {
+            String w = raw.toLowerCase(Locale.ROOT).trim();
+            if (w.length() < 5 || STOPWORDS.contains(w)) continue;
+            Integer prev = freq.get(w);
+            freq.put(w, prev == null ? 1 : prev + 1);
+        }
+
+        List<Map.Entry<String, Integer>> sorted = new ArrayList<>(freq.entrySet());
+        sorted.sort((a, b) -> Integer.compare(b.getValue(), a.getValue()));
+
+        for (int i = 0; i < Math.min(4, sorted.size()); i++) {
+            String w = sorted.get(i).getKey();
+            result.add(Character.toUpperCase(w.charAt(0)) + w.substring(1));
+        }
+        return result;
     }
 }

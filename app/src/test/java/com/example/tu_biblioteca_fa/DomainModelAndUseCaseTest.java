@@ -1,10 +1,12 @@
 package com.example.tu_biblioteca_fa;
 
+import com.example.tu_biblioteca_fa.data.datasource.ocr.MlKitOcrEngine;
 import com.example.tu_biblioteca_fa.data.datasource.ocr.SimulatedOcrEngine;
 import com.example.tu_biblioteca_fa.domain.model.BackupInfo;
 import com.example.tu_biblioteca_fa.domain.model.BackupLog;
 import com.example.tu_biblioteca_fa.domain.model.Book;
 import com.example.tu_biblioteca_fa.domain.model.ConceptMapData;
+import com.example.tu_biblioteca_fa.domain.model.DoubtfulWord;
 import com.example.tu_biblioteca_fa.domain.model.Highlight;
 import com.example.tu_biblioteca_fa.domain.model.Note;
 import com.example.tu_biblioteca_fa.domain.model.OcrResult;
@@ -290,5 +292,43 @@ public class DomainModelAndUseCaseTest {
 
         OcrResult r2 = ocr.getPreloadedSample(2, false);
         assertEquals("crecimient0", r2.getDoubtfulWords().get(0).getDetectedWord());
+    }
+
+    @Test
+    public void testMlKitOcrAnalyzers_ExtractMetadataAndDoubtfulWords() {
+        String scanned = "Capítulo 4 · pág. 112\nLa fotosíntes1s transforma energía luminosa en energía qu1mica.";
+        assertEquals(112, MlKitOcrEngine.detectPageNumber(scanned));
+        assertEquals("Cap. 4 · pág. 112", MlKitOcrEngine.detectChapterTitle(scanned, 112));
+
+        List<DoubtfulWord> doubtful = MlKitOcrEngine.detectDoubtfulWordsInText(scanned);
+        assertEquals(2, doubtful.size());
+        assertEquals("fotosíntes1s", doubtful.get(0).getDetectedWord());
+        assertEquals("fotosíntesis", doubtful.get(0).getSuggestion());
+        assertEquals("qu1mica", doubtful.get(1).getDetectedWord());
+        assertEquals("quimica", doubtful.get(1).getSuggestion());
+    }
+
+    @Test
+    public void testGenerateAiSummaryAndConceptMap_WorkOnArbitraryScannedOcrText() {
+        ScannedPage customPage = new ScannedPage(
+                "p_custom",
+                "b1",
+                "Cap. 5 · pág. 90",
+                90,
+                "La fotosíntesis permite que las plantas conviertan energía solar en nutrientes esenciales. La fotosíntesis sostiene los ecosistemas terrestres.",
+                "La fotosíntesis permite que las plantas conviertan energía solar en nutrientes esenciales. La fotosíntesis sostiene los ecosistemas terrestres.",
+                "content://media/external/images/media/42",
+                0L,
+                0L
+        );
+
+        GenerateAiSummaryUseCase summaryUseCase = new GenerateAiSummaryUseCase();
+        String summary = summaryUseCase.execute(customPage);
+        assertTrue(summary.contains("fotosíntesis"));
+
+        GenerateConceptMapUseCase mapUseCase = new GenerateConceptMapUseCase();
+        ConceptMapData mapData = mapUseCase.execute(customPage);
+        assertEquals(4, mapData.getNodes().size());
+        assertEquals("Fotosíntesis", mapData.findNodeById("n1").getLabel());
     }
 }

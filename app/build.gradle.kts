@@ -37,6 +37,19 @@ dependencies {
     implementation(libs.appcompat)
     implementation(libs.constraintlayout)
     implementation(libs.material)
+
+    // CameraX (vista previa en vivo, captura de fotos y control de flash/linterna)
+    implementation(libs.camera.core)
+    implementation(libs.camera.camera2)
+    implementation(libs.camera.lifecycle)
+    implementation(libs.camera.view)
+
+    // Google ML Kit Text Recognition (OCR offline en el dispositivo)
+    implementation(libs.mlkit.text.recognition)
+
+    // Orientación EXIF para imágenes cargadas desde galería o cámara
+    implementation(libs.exifinterface)
+
     testImplementation(libs.junit)
     androidTestImplementation(libs.espresso.core)
     androidTestImplementation(libs.ext.junit)

@@ -7,7 +7,8 @@ import com.example.tu_biblioteca_fa.domain.model.ScannedPage;
 import java.util.List;
 
 /**
- * Caso de uso para la generación de resúmenes inteligentes mediante IA a partir de lo subrayado y las notas (Estrategia 3 Kano).
+ * Caso de uso para la generación de resúmenes inteligentes mediante IA a partir de lo subrayado,
+ * las anotaciones y el texto real extraído por OCR (Estrategia 3 Kano).
  */
 public class GenerateAiSummaryUseCase {
 
@@ -25,30 +26,49 @@ public class GenerateAiSummaryUseCase {
 
         if (highlights != null && !highlights.isEmpty()) {
             sb.append("🎯 IDEAS CLAVE IDENTIFICADAS EN LO SUBRAYADO:\n");
-            for (int i = 0; i < highlights.size(); i++) {
-                sb.append("  • ").append(highlights.get(i).getSelectedText().trim()).append("\n");
+            for (Highlight highlight : highlights) {
+                if (highlight.getSelectedText() != null && !highlight.getSelectedText().trim().isEmpty()) {
+                    sb.append("  • ").append(highlight.getSelectedText().trim()).append("\n");
+                }
             }
             sb.append("\n");
         } else {
-            sb.append("💡 EXTRACTO SINTÉTICO DEL TEXTO:\n");
-            String sample = page.getEditedText();
-            if (sample != null && sample.length() > 180) {
-                sb.append("  \"").append(sample.substring(0, 180).trim()).append("...\"\n\n");
+            sb.append("💡 EXTRACTO SINTÉTICO DEL TEXTO ESCANEADO:\n");
+            String sample = page.getEditedText() != null ? page.getEditedText().trim() : "";
+            if (!sample.isEmpty()) {
+                String[] sentences = sample.split("(?<=[.!?])\\s+");
+                int count = Math.min(2, sentences.length);
+                for (int i = 0; i < count; i++) {
+                    String s = sentences[i].trim();
+                    if (!s.isEmpty()) {
+                        sb.append("  • ").append(s).append("\n");
+                    }
+                }
+                sb.append("\n");
+            } else {
+                sb.append("  (Sin contenido de texto disponible en esta página)\n\n");
             }
         }
 
         if (notes != null && !notes.isEmpty()) {
             sb.append("📝 CONCLUSIONES DERIVADAS DE TUS ANOTACIONES:\n");
             for (Note note : notes) {
-                sb.append("  - ").append(note.getContent().trim()).append("\n");
+                if (note.getContent() != null && !note.getContent().trim().isEmpty()) {
+                    sb.append("  - ").append(note.getContent().trim()).append("\n");
+                }
             }
             sb.append("\n");
         }
 
         sb.append("🧠 SÍNTESIS PEDAGÓGICA:\n");
-        sb.append("El texto enfatiza la formulación estructurada del conocimiento como requisito indispensable ");
-        sb.append("para el análisis riguroso y la validación empírica. Se recomienda memorizar las definiciones clave ");
-        sb.append("y vincularlas directamente con los ejemplos prácticos del capítulo.");
+        int hlCount = highlights != null ? highlights.size() : 0;
+        int noteCount = notes != null ? notes.size() : 0;
+        if (hlCount > 0 || noteCount > 0) {
+            sb.append("Esta lectura integra ").append(hlCount).append(" fragmento(s) subrayado(s) y ")
+                    .append(noteCount).append(" anotación(es) personal(es). ");
+        }
+        sb.append("Se recomienda repasar las ideas principales destacadas, contrastarlas con tus notas marginales ")
+                .append("y utilizar la lectura en voz alta o el mapa conceptual para consolidar la comprensión.");
 
         return sb.toString();
     }
