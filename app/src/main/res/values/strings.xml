@@ -1,0 +1,95 @@
+<resources>
+    <string name="app_name">Tu Biblioteca Digital</string>
+    <string name="app_full_title">Tu biblioteca física en digital</string>
+    <string name="app_subtitle">De una foto a texto editable, con anotaciones y respaldo automático</string>
+
+    <!-- Navigation -->
+    <string name="nav_scan">Escanear</string>
+    <string name="nav_editor">Texto &amp; IA</string>
+    <string name="nav_library">Mi biblioteca</string>
+    <string name="nav_backup">Respaldo</string>
+
+    <!-- Screen 1: Escanear -->
+    <string name="scan_title">Mi biblioteca &gt; Escanear</string>
+    <string name="scan_instruction">Encuadra la página del libro</string>
+    <string name="scan_btn_auto_crop">Auto-recorte</string>
+    <string name="scan_btn_flash">Flash</string>
+    <string name="scan_btn_flash_on">Flash ON</string>
+    <string name="scan_btn_batch">Lote</string>
+    <string name="scan_btn_batch_on">Lote ON</string>
+    <string name="scan_btn_gallery">Galería</string>
+    <string name="scan_btn_capture">Capturar</string>
+    <string name="scan_label_page">Página:</string>
+    <string name="scan_status_processing">Extrayendo texto con OCR&#8230;</string>
+    <string name="scan_footer_attribute">Atributo: Foto a Texto (OCR) • Captura y conversión instantánea</string>
+    <string name="scan_batch_indicator_format">Lote · Pág %1$d</string>
+
+    <!-- Screen 2: Texto Editable -->
+    <string name="editor_default_header">&lt; Cap. 3 · pág. 45</string>
+    <string name="editor_text_section_label">Texto editable digitalizado:</string>
+    <string name="editor_notes_section_label">Anotaciones de estudio asociadas:</string>
+    <string name="editor_ai_summary_card">Resumen IA de lo subrayado</string>
+    <string name="editor_btn_listen">Escuchar</string>
+    <string name="editor_btn_pause">Pausar</string>
+    <string name="editor_btn_concept_map">Mapa concept.</string>
+    <string name="editor_btn_highlight">Subrayar</string>
+    <string name="editor_btn_note">Nota</string>
+    <string name="editor_btn_copy">Copiar</string>
+    <string name="editor_btn_quick_fix">Corregir</string>
+    <string name="editor_doubtful_format">Palabra dudosa: \'%1$s\' → Corregir a \'%2$s\'</string>
+    <string name="editor_add_note_hint">Escribe una nota o comentario de estudio&#8230;</string>
+    <string name="editor_add_note_dialog_title">Nueva anotación</string>
+    <string name="editor_copied_toast">Texto copiado al portapapeles</string>
+    <string name="editor_footer_attribute">Atributos: Subrayado / Notas + IA (Valor Diferencial)</string>
+    <string name="editor_ai_summary_title">Resumen IA sobre lo Subrayado</string>
+    <string name="editor_concept_map_title">Mapa Conceptual IA</string>
+    <string name="editor_concept_map_subtitle">Puedes arrastrar los nodos con el dedo</string>
+    <string name="editor_concept_map_close">Cerrar Mapa</string>
+    <string name="editor_highlight_color_label">Color:</string>
+
+    <!-- Screen 3: Mi Biblioteca -->
+    <string name="library_title">Mi biblioteca</string>
+    <string name="library_search_hint">Buscar en mis libros y notas&#8230;</string>
+    <string name="library_tab_all">Todos</string>
+    <string name="library_tab_favorites">Favoritos</string>
+    <string name="library_tab_recent">Recientes</string>
+    <string name="library_multi_device_badge">Respaldo activo ✓ • Disponible en celular, tablet y web</string>
+    <string name="library_footer_attribute">Atributo: Biblioteca Digital Multiplataforma</string>
+    <string name="library_empty">No se encontraron lecturas ni notas que coincidan.</string>
+
+    <!-- Screen 4: Respaldo -->
+    <string name="backup_title">Ajustes &gt; Respaldo</string>
+    <string name="backup_status_ok">Todo respaldado</string>
+    <string name="backup_status_pending">Respaldo pendiente</string>
+    <string name="backup_last_time">Último respaldo: %1$s</string>
+    <string name="backup_auto_toggle">Respaldo automático</string>
+    <string name="backup_auto_desc">Respaldo seguro al guardar cada nota o escaneo</string>
+    <string name="backup_stats_format">Anotaciones: %1$d   |   Subrayados: %2$d</string>
+    <string name="backup_books_stats_format">Libros: %1$d   |   Páginas digitalizadas: %2$d</string>
+    <string name="backup_btn_sync_now">Respaldar ahora en la nube</string>
+    <string name="backup_btn_restore">Restaurar en otro dispositivo</string>
+    <string name="backup_btn_export">Exportar mis notas</string>
+    <string name="backup_history_title">Historial de versiones y sincronización</string>
+    <string name="backup_legal_title">Marco Legal y Protección (Ley 1581 / Ley 23)</string>
+    <string name="backup_legal_desc">Uso personal y académico garantizado bajo normatividad colombiana e ISO/IEC 27001:2022.</string>
+    <string name="backup_footer_attribute">Atributo: Respaldo Automático (Obligatorio #1 Kano)</string>
+
+    <!-- Actions & Common -->
+    <string name="action_save">Guardar</string>
+    <string name="action_cancel">Cancelar</string>
+    <string name="action_close">Cerrar</string>
+    <string name="action_share">Compartir</string>
+    <string name="action_understood">Entendido</string>
+    <string name="cd_library">Biblioteca</string>
+    <string name="cd_search">Buscar</string>
+    <string name="cd_cloud">Nube</string>
+    <string name="cd_cloud_status">Estado de respaldo en la nube</string>
+    <string name="cd_ai_icon">Icono inteligencia artificial</string>
+    <string name="cd_ocr_alert">Alerta de corrección OCR</string>
+    <string name="cd_map_icon">Icono mapa conceptual</string>
+    <string name="cd_book_icon">Icono libro</string>
+    <string name="cd_favorite">Marcar como favorito</string>
+    <string name="cd_note_icon">Icono nota</string>
+    <string name="cd_delete_note">Eliminar nota</string>
+    <string name="cd_backup_ok">Respaldo verificado</string>
+</resources>

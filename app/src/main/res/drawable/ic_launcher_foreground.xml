@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- Open book base in warm cream (#FBF6EA) inspired by brochure cover -->
+    <path
+        android:fillColor="#FBF6EA"
+        android:pathData="M24,62 Q39,57 54,63 Q69,57 84,62 L84,78 Q69,73 54,79 Q39,73 24,78 Z" />
+    <!-- Phone frame rising from book in cream with navy screen -->
+    <path
+        android:fillColor="#FBF6EA"
+        android:pathData="M42,27 L66,27 Q70,27 70,31 L70,64 Q70,68 66,68 L42,68 Q38,68 38,64 L38,31 Q38,27 42,27 Z" />
+    <path
+        android:fillColor="#10264A"
+        android:pathData="M43,32 L65,32 Q66,32 66,33 L66,62 Q66,63 65,63 L43,63 Q42,63 42,62 L42,33 Q42,32 43,32 Z" />
+    <!-- Highlighted line & amber accent bar (#F2A541) -->
+    <path
+        android:fillColor="#FBF6EA"
+        android:pathData="M46,37 L62,37 L62,39.5 L46,39.5 Z" />
+    <path
+        android:fillColor="#F2A541"
+        android:pathData="M46,43 L62,43 L62,47 L46,47 Z" />
+    <path
+        android:fillColor="#FBF6EA"
+        android:pathData="M46,50.5 L58,50.5 L58,53 L46,53 Z" />
+    <path
+        android:fillColor="#F2A541"
+        android:pathData="M48,57 L60,57 Q61.5,57 61.5,58.5 Q61.5,60 60,60 L48,60 Q46.5,60 46.5,58.5 Q46.5,57 48,57 Z" />
+    <!-- Amber scanner brackets -->
+    <path
+        android:fillColor="#00000000"
+        android:strokeColor="#F2A541"
+        android:strokeWidth="2.8"
+        android:strokeLineCap="round"
+        android:pathData="M29,47 L29,40 L36,40" />
+    <path
+        android:fillColor="#00000000"
+        android:strokeColor="#F2A541"
+        android:strokeWidth="2.8"
+        android:strokeLineCap="round"
+        android:pathData="M79,47 L79,40 L72,40" />
+</vector>

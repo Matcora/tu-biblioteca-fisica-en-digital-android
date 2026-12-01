@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Identidad visual exacta extraída de Folleto_Tu_Biblioteca_Fisica_en_Digital_v5.pdf -->
+    <!-- Primario: Azul Marino Profundo (#10264A) -->
+    <color name="brand_navy">#10264A</color>
+    <color name="brand_navy_dark">#0A1933</color>
+    <color name="brand_navy_light">#1E3B6E</color>
+
+    <!-- Acento: Ámbar Dorado (#F2A541) y tintes cálidos derivados -->
+    <color name="brand_amber">#F2A541</color>
+    <color name="brand_amber_dark">#C98123</color>
+    <color name="brand_amber_soft">#F7E8CC</color>
+    <color name="brand_amber_border">#E8C992</color>
+
+    <!-- Superficies y fondo: Crema / Marfil Cálido (#FBF6EA) -->
+    <color name="background_cream">#FBF6EA</color>
+    <color name="surface_card">#FFFFFF</color>
+    <color name="surface_warm">#FFFDF8</color>
+    <color name="divider_line">#E4DAC6</color>
+
+    <!-- Colores de subrayado armonizados con la identidad del folleto -->
+    <color name="highlight_amber">#F7CC8D</color>
+    <color name="highlight_sand">#FBE4BA</color>
+    <color name="highlight_navy_soft">#CEDCF0</color>
+
+    <!-- Estado de respaldo y nube -->
+    <color name="backup_success">#2E7D32</color>
+    <color name="backup_success_light">#E8F3E8</color>
+    <color name="backup_warning">#D9821E</color>
+
+    <!-- Tipografía y neutros -->
+    <color name="black">#FF000000</color>
+    <color name="white">#FFFFFFFF</color>
+    <color name="text_primary">#10264A</color>
+    <color name="text_secondary">#4C5C78</color>
+    <color name="text_tertiary">#7D8A9F</color>
+
+    <!-- Mapa Conceptual -->
+    <color name="map_canvas_bg">#FBF6EA</color>
+    <color name="map_node_primary">#10264A</color>
+    <color name="map_node_secondary">#F2A541</color>
+    <color name="map_node_insight">#23406E</color>
+    <color name="map_line">#7D8A9F</color>
+</resources>

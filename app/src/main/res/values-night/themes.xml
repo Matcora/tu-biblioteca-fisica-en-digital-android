@@ -1,0 +1,23 @@
+<resources>
+    <!-- Night mode theme harmonized with the brochure palette (#10264A, #F2A541, #FBF6EA) -->
+    <style name="Base.Theme.Tu_biblioteca_FA" parent="Theme.Material3.DayNight.NoActionBar">
+        <item name="colorPrimary">@color/brand_amber</item>
+        <item name="colorPrimaryVariant">@color/brand_amber_dark</item>
+        <item name="colorOnPrimary">@color/brand_navy</item>
+        <item name="colorPrimaryContainer">@color/brand_navy_light</item>
+        <item name="colorOnPrimaryContainer">@color/background_cream</item>
+
+        <item name="colorSecondary">@color/brand_amber</item>
+        <item name="colorOnSecondary">@color/brand_navy</item>
+        <item name="colorSecondaryContainer">@color/brand_navy_light</item>
+        <item name="colorOnSecondaryContainer">@color/background_cream</item>
+
+        <item name="android:windowBackground">@color/brand_navy_dark</item>
+        <item name="colorSurface">@color/brand_navy</item>
+        <item name="colorOnSurface">@color/background_cream</item>
+        <item name="colorSurfaceVariant">@color/brand_navy_light</item>
+        <item name="colorOnSurfaceVariant">@color/brand_amber_soft</item>
+
+        <item name="android:windowLightStatusBar">false</item>
+    </style>
+</resources>

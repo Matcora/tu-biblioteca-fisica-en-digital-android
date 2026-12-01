@@ -1,0 +1,26 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="120dp"
+    android:height="120dp"
+    android:viewportWidth="120"
+    android:viewportHeight="120">
+    <!-- Cloud body harmonized with brochure palette (#F7E8CC fill, #10264A stroke) -->
+    <path
+        android:fillColor="#F7E8CC"
+        android:strokeColor="#10264A"
+        android:strokeWidth="4.5"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:pathData="M95,65 C95,50 82,40 70,40 C67,40 64,41 61,42 C56,32 45,26 33,31 C24,35 18,44 19,54 C11,56 5,63 5,72 C5,82 13,90 23,90 L95,90 C106,90 115,81 115,70 C115,59 105,50 95,50 Z" />
+    <!-- Amber badge circle behind checkmark -->
+    <path
+        android:fillColor="#F2A541"
+        android:pathData="M60,44 A22,22 0 1,0 60,88 A22,22 0 1,0 60,44 Z" />
+    <!-- Crisp navy checkmark -->
+    <path
+        android:fillColor="#00000000"
+        android:strokeColor="#10264A"
+        android:strokeWidth="5.5"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:pathData="M50,66 L57,73 L71,59" />
+</vector>

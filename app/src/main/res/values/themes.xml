@@ -1,0 +1,35 @@
+<resources>
+    <!-- Base application theme aligned with Folleto_Tu_Biblioteca_Fisica_en_Digital_v5.pdf -->
+    <style name="Base.Theme.Tu_biblioteca_FA" parent="Theme.Material3.DayNight.NoActionBar">
+        <!-- Brand Primary (#10264A) -->
+        <item name="colorPrimary">@color/brand_navy</item>
+        <item name="colorPrimaryVariant">@color/brand_navy_dark</item>
+        <item name="colorOnPrimary">@color/background_cream</item>
+        <item name="colorPrimaryContainer">@color/brand_amber_soft</item>
+        <item name="colorOnPrimaryContainer">@color/brand_navy</item>
+
+        <!-- Brand Secondary (#F2A541) -->
+        <item name="colorSecondary">@color/brand_amber</item>
+        <item name="colorSecondaryVariant">@color/brand_amber_dark</item>
+        <item name="colorOnSecondary">@color/brand_navy</item>
+        <item name="colorSecondaryContainer">@color/brand_amber_soft</item>
+        <item name="colorOnSecondaryContainer">@color/brand_navy</item>
+
+        <!-- Background & Surface (#FBF6EA) -->
+        <item name="android:windowBackground">@color/background_cream</item>
+        <item name="colorSurface">@color/surface_card</item>
+        <item name="colorOnSurface">@color/text_primary</item>
+        <item name="colorSurfaceVariant">@color/brand_amber_soft</item>
+        <item name="colorOnSurfaceVariant">@color/text_secondary</item>
+        <item name="colorOutline">@color/divider_line</item>
+
+        <!-- Status bar -->
+        <item name="android:windowLightStatusBar">false</item>
+    </style>
+
+    <style name="Theme.Tu_biblioteca_FA" parent="Base.Theme.Tu_biblioteca_FA" />
+
+    <style name="Widget.TuBiblioteca.BottomNav.ActiveIndicator" parent="Widget.Material3.BottomNavigationView.ActiveIndicator">
+        <item name="android:color">@color/brand_amber_soft</item>
+    </style>
+</resources>
